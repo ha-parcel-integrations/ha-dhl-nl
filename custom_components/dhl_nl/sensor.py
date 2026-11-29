@@ -496,7 +496,7 @@ class DhlNextDeliverySensor(CoordinatorEntity[DhlCoordinator], SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Return the barcode, sender, receiver and contents of the next delivery."""
+        """Return the barcode, sender, receiver, contents and window of the next delivery."""
         moments = self._delivery_moments()
         if not moments:
             return {}
@@ -506,6 +506,8 @@ class DhlNextDeliverySensor(CoordinatorEntity[DhlCoordinator], SensorEntity):
             "sender": earliest.get("sender"),
             "receiver": earliest.get("receiver"),
             "contents": earliest.get("contents"),
+            "planned_from": earliest.get("planned_from"),
+            "planned_to": earliest.get("planned_to"),
         }
 
 

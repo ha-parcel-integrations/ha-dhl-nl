@@ -226,6 +226,23 @@ def test_next_delivery_carries_the_contents():
     assert sensor.extra_state_attributes["contents"] == "Running shoes"
 
 
+def test_next_delivery_carries_the_delivery_window():
+    parcel = _parcel(
+        "NEXT",
+        indication={
+            "indicationType": "IntervalIndication",
+            "start": "2099-05-20T08:00:00Z",
+            "end": "2099-05-20T12:00:00Z",
+        },
+    )
+    sensor = DhlNextDeliverySensor(_make_coordinator([parcel]), USER_INFO)
+    attrs = sensor.extra_state_attributes
+    assert attrs["planned_from"] == parcel["planned_from"]
+    assert attrs["planned_to"] == parcel["planned_to"]
+    assert attrs["planned_from"] is not None
+    assert attrs["planned_to"] is not None
+
+
 def test_next_delivery_keeps_a_window_that_is_still_running():
     parcel = _parcel(
         indication={
