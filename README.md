@@ -143,7 +143,7 @@ their entity_ids carry the same account suffix:
 |---|---|
 | `DHL (account) Incoming parcels` | Number of active incoming parcels |
 | `DHL (account) Parcel <barcode>` | Canonical status of a single incoming shipment |
-| `DHL (account) Next delivery` | Earliest expected delivery datetime |
+| `DHL (account) Next delivery` | Earliest expected delivery datetime; its attributes carry that parcel's `barcode`, `sender`, `receiver`, `contents` and delivery window (`planned_from`, `planned_to`) |
 | `DHL (account) En route to ServicePoint` | Parcels in transit to a ServicePoint |
 | `DHL (account) Awaiting pickup` | Parcels ready for collection at a ServicePoint |
 | `DHL (account) Delivered parcels` | Recently delivered incoming parcels (configurable window) |
