@@ -144,6 +144,9 @@ _STATUS_MAP: dict[str, ParcelStatus] = {
     "INTERVENTION_RECEIVER_REQUESTS_DELIVERY_AT_PARCELSHOP": ParcelStatus.IN_TRANSIT,
     "INTERVENTION_RECEIVER_REQUESTS_DELIVERY_AT_PARCELSTATION": ParcelStatus.IN_TRANSIT,
     "INTERVENTION_RECEIVER_REQUESTS_DELIVERY_AT_PREFERRED_NEIGHBOURS": ParcelStatus.IN_TRANSIT,
+    # Delivery moved to another date; category PROBLEM would overstate it.
+    # ha-parcel-integrations/ha-dhl-nl#32
+    "FORCE_MAJEURE": ParcelStatus.IN_TRANSIT,
     # Routine hub/depot scan events. Category UNDERWAY already falls back to
     # IN_TRANSIT for these, but mapping them explicitly stops the
     # unmapped-status warning from firing on every ordinary sort/arrival scan.

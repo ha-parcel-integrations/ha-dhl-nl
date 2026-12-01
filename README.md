@@ -196,7 +196,7 @@ the raw value stays available on `raw_status` for power users.
 | `status` | Meaning | DHL raw status / category that maps here |
 |---|---|---|
 | `registered` | DHL knows about the label but the parcel is not yet in transit | category `DATA_RECEIVED` or `LEG` |
-| `in_transit` | Picked up; somewhere in DHL's network | category `UNDERWAY`, `IN_DELIVERY`, or `CUSTOMS` |
+| `in_transit` | Picked up; somewhere in DHL's network | category `UNDERWAY`, `IN_DELIVERY`, or `CUSTOMS`, or raw status `FORCE_MAJEURE` |
 | `out_for_delivery` | On the delivery vehicle today | raw status `OUT_FOR_DELIVERY` |
 | `at_pickup_point` | Arrived at the chosen ServicePoint, ready to be collected | raw status `NOTIFICATION_FOR_PARCELSHOP_COLLECTION_HAS_BEEN_SENT` |
 | `delivered` | Handed over to the recipient, mailbox, neighbour, or picked up at a ServicePoint | category `DELIVERED` or raw status `COLLECTED_AT_PARCELSHOP` |
