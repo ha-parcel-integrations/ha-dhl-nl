@@ -54,8 +54,8 @@ async def _setup_and_get_device_id(hass):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
 
-    device = dr.async_get(hass).async_get_device(
-        identifiers={(DOMAIN, _USER_INFO["userId"])}
+    device = dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, _USER_INFO["userId"]), entry.entry_id
     )
     assert device is not None
     return device.id
