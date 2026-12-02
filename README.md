@@ -44,6 +44,7 @@ A custom Home Assistant integration that tracks your incoming and outgoing DHL e
 
 - A [DHL eCommerce NL](https://my.dhlecommerce.nl) account (the consumer portal, not the business API)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -60,6 +61,7 @@ Or click the button below to open it directly in the Marketplace:
 
 1. Copy the `dhl_nl` folder into your `config/custom_components/` directory
 2. Restart Home Assistant
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
