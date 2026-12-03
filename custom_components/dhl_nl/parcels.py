@@ -427,7 +427,7 @@ def _tracking_url(parcel: dict) -> str | None:
     postal = postal.replace(" ", "")
     if not barcode or not postal:
         return None
-    return f"https://my.dhlecommerce.nl/portal/tracktrace/{barcode}/{postal}"
+    return f"https://my.dhlecommerce.nl/home/tracktrace/{barcode}/{postal}"
 
 
 def _moment(value: Any, zone: tzinfo) -> tuple[datetime, bool, str] | None:

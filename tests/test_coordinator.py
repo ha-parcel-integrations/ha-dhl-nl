@@ -719,7 +719,7 @@ def test_normalize_constructs_tracking_url():
     }
     result = normalize_parcel(parcel)
     assert result["url"] == (
-        "https://my.dhlecommerce.nl/portal/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
+        "https://my.dhlecommerce.nl/home/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
     )
 
 
@@ -737,7 +737,7 @@ def test_tracking_url_uses_receiver_postcode_not_destination():
         },
     }
     assert normalize_parcel(parcel)["url"] == (
-        "https://my.dhlecommerce.nl/portal/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
+        "https://my.dhlecommerce.nl/home/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
     )
 
 
@@ -749,7 +749,7 @@ def test_tracking_url_falls_back_to_destination_postcode():
         "destination": {"address": {"postalCode": "1234 AB"}},
     }
     assert normalize_parcel(parcel)["url"] == (
-        "https://my.dhlecommerce.nl/portal/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
+        "https://my.dhlecommerce.nl/home/tracktrace/3SXXXXXXXXXXXXXXXXX/1234AB"
     )
 
 
