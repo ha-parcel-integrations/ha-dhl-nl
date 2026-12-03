@@ -199,6 +199,7 @@ def test_data_received_variants_map_to_registered_without_warning(status, caplog
         ("PARCEL_ARRIVED_AT_LOCAL_DEPOT", "UNDERWAY", ParcelStatus.IN_TRANSIT),
         ("PARCEL_SORTED_AT_HUB", "UNDERWAY", ParcelStatus.IN_TRANSIT),
         ("PARCEL_SORTED_AT_GATEWAY", "UNDERWAY", ParcelStatus.IN_TRANSIT),
+        ("DEPOT_SCAN", "UNDERWAY", ParcelStatus.IN_TRANSIT),
         ("FORCE_MAJEURE", "PROBLEM", ParcelStatus.IN_TRANSIT),
         (
             "INTERVENTION_RECEIVER_REQUESTS_RING_DOORBELL_THEN_SAFEPLACE",
