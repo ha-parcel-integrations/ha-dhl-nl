@@ -297,9 +297,8 @@ class DhlParcelSensor(CoordinatorEntity[DhlCoordinator], SensorEntity):
 class DhlSentShipmentsSensor(CoordinatorEntity[DhlCoordinator], SensorEntity):
     """Summary sensor reporting the count of active outgoing DHL parcels.
 
-    Merges two sources into one "outgoing" list, mirroring how PostNL
-    treats outgoing parcels as a single concept regardless of how they
-    became outgoing:
+    Merges two sources into one "outgoing" list: outgoing parcels are a
+    single concept regardless of how they became outgoing:
     - ``sent_coordinator.data`` — shipments the account holder registered
       as sender via DHL directly. Almost always empty for a webshop
       return, since the account holder isn't its sender of record.

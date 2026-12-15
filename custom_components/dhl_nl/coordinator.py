@@ -472,7 +472,7 @@ class DhlCoordinator(DataUpdateCoordinator[list[dict]]):
 
         Opt-in only. For each parcel we call track-trace on first sight and
         again only when its raw ``status`` changes (history grows on status
-        changes), mirroring DPD's detail-cache cost control. Best-effort: a
+        changes), which limits the extra requests. Best-effort: a
         ``None`` response leaves any prior history in place and never breaks
         the poll. The query needs the parcel's ``parcelId`` (uuid) and the
         receiver's postcode, both from the list endpoint.

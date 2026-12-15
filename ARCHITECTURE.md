@@ -237,9 +237,9 @@ mirroring the incoming filters. That is why returns are computed on
 and `isReturnedToShipper` drive internal filter logic only; they never leak into
 entity names. `DhlSentShipmentsSensor` (`outgoing_parcels`) and
 `DhlOutgoingDeliveredSensor` (`outgoing_delivered_parcels`) each merge data from
-*both* coordinators and re-sort with `sort_parcels_by_ts`. This mirrors how
-PostNL treats "outgoing" as one concept regardless of how a parcel became
-outgoing, and keeps DHL's entity naming identical to PostNL's so cross-carrier
+*both* coordinators and re-sort with `sort_parcels_by_ts`. "Outgoing" is one
+concept regardless of how a parcel became outgoing, and DHL's entity naming
+follows the suite's so cross-carrier
 tooling needs no DHL-specific special-casing. A DHL-specific
 `returning_parcels` / `delivered_outgoing_parcels` naming was considered and
 rejected for exactly this reason. A separate "return" sensor was tried and

@@ -634,7 +634,7 @@ def filter_active_returns(parcels: list[dict]) -> list[dict]:
     is why returns are folded into the "outgoing" sensors alongside
     ``DhlSentShipmentsCoordinator``'s own data rather than exposed under a
     DHL-specific "return" name — externally a return is just one more way
-    a parcel becomes outgoing, same as PostNL's model.
+    a parcel becomes outgoing.
     """
     return [p for p in parcels if _is_return(p) and not _is_delivered(p)]
 

@@ -80,7 +80,7 @@ the account the *receiver*, so returns never come via the sent-shipments call �
 they're split out of the parcels list into `DhlCoordinator.returning` /
 `.delivered_outgoing`. **The return flag is an internal filter, never an entity
 name** — a separate "return" sensor was tried and reverted; externally a return
-is just another way a parcel is *outgoing* (PostNL's model). Both outgoing
+is just another way a parcel is *outgoing*. Both outgoing
 sensors merge from **two** coordinators and **subscribe to `sent_coordinator`**
 in `async_added_to_hass` — don't drop that or they go stale. Keep the thin
 `DhlCoordinator._apply_delivered_filter` wrapper (tests call it).
