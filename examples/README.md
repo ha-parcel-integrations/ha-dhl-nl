@@ -7,9 +7,9 @@ Ready-to-paste Home Assistant snippets for the DHL NL integration.
 | [`automations/`](automations/) | YAML automation blueprints — copy them into your `automations.yaml` or paste them into the Automation editor in **raw editor** mode. |
 | [`dashboards/`](dashboards/) | Lovelace dashboard card snippets — paste them into the YAML editor of any card. |
 
-All examples assume one DHL account; with multiple accounts you'll have
-sensor IDs like `sensor.dhl_2_incoming_parcels`. Adjust the entity IDs
-accordingly.
+All examples assume one DHL account. Adjust the entity IDs to match yours
+(e.g. `sensor.dhl_account_incoming_parcels`); with multiple accounts, those
+of the second one end in `_2` unless you rename them.
 
 ## Events used in the examples
 

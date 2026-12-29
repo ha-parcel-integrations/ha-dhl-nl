@@ -139,27 +139,26 @@ notification, which you can then ignore.
 ## Sensors
 
 The integration creates one device per DHL account, named
-**`DHL (<your-email>)`**. With multiple accounts each gets its own device
-named after its email. The entities below show the friendly-name pattern;
-their entity_ids carry the same account suffix:
+**`DHL account`**. With several accounts, rename the devices to tell them apart.
+Their entity IDs start with `dhl_account`. Entities created before 3.1.2 keep their old entity IDs.
 
 | Friendly name pattern | Description |
 |---|---|
-| `DHL (account) Incoming parcels` | Number of active incoming parcels |
-| `DHL (account) Parcel <barcode>` | Canonical status of a single incoming shipment |
-| `DHL (account) Next delivery` | Earliest expected delivery datetime; its attributes carry that parcel's `barcode`, `sender`, `receiver`, `contents` and delivery window (`planned_from`, `planned_to`) |
-| `DHL (account) En route to ServicePoint` | Parcels in transit to a ServicePoint |
-| `DHL (account) Awaiting pickup` | Parcels ready for collection at a ServicePoint |
-| `DHL (account) Delivered parcels` | Recently delivered incoming parcels (configurable window) |
-| `DHL (account) Outgoing parcels` | Number of active outgoing parcels, including return shipments on their way back to a shop |
-| `DHL (account) Outgoing delivered parcels` | Recently delivered outgoing parcels, including completed returns (same configurable window) |
-| `DHL (account) Deliveries` | Read-only calendar of expected deliveries, no extra API calls |
-| `DHL (account) Last update` | Diagnostic timestamp of the last successful poll — alert on this if the integration goes silently stale |
+| `DHL account Incoming parcels` | Number of active incoming parcels |
+| `DHL account Parcel <barcode>` | Canonical status of a single incoming shipment |
+| `DHL account Next delivery` | Earliest expected delivery datetime; its attributes carry that parcel's `barcode`, `sender`, `receiver`, `contents` and delivery window (`planned_from`, `planned_to`) |
+| `DHL account En route to ServicePoint` | Parcels in transit to a ServicePoint |
+| `DHL account Awaiting pickup` | Parcels ready for collection at a ServicePoint |
+| `DHL account Delivered parcels` | Recently delivered incoming parcels (configurable window) |
+| `DHL account Outgoing parcels` | Number of active outgoing parcels, including return shipments on their way back to a shop |
+| `DHL account Outgoing delivered parcels` | Recently delivered outgoing parcels, including completed returns (same configurable window) |
+| `DHL account Deliveries` | Read-only calendar of expected deliveries, no extra API calls |
+| `DHL account Last update` | Diagnostic timestamp of the last successful poll — alert on this if the integration goes silently stale |
 
-A **`DHL (account) Deliveries`** calendar entity is also created, showing
+A **`DHL account Deliveries`** calendar entity is also created, showing
 expected delivery dates for active parcels — read-only, no extra API calls.
 
-A **`DHL (account) Refresh`** button entity forces both coordinators to poll
+A **`DHL account Refresh`** button entity forces both coordinators to poll
 immediately, without waiting for the next scheduled interval.
 
 Every parcel exposed on a sensor attribute uses a carrier-agnostic shape:
