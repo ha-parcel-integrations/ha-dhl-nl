@@ -1,7 +1,7 @@
 # Working in this repository
 
 Home Assistant custom integration for DHL eCommerce NL parcel tracking.
-Distributed via HACS; not part of HA core. **Silver** quality tier,
+Distributed via the Marketplace; not part of HA core. **Silver** quality tier,
 minimum HA `2025.12.0`. No DTO layer — network calls return raw JSON dicts.
 
 Three places hold the knowledge, and they do not overlap:
