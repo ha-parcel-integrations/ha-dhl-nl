@@ -21,18 +21,13 @@ ATTRIBUTION = "Data provided by DHL"
 def build_device_info(user_info: dict[str, Any]) -> DeviceInfo:
     """Return a DeviceInfo dict shared by all sensors for this account.
 
-    Device name is ``"DHL (<email>)"`` so the auto-prefixed entity
-    friendly names read as ``"DHL (account@example.com) Incoming
-    parcels"``. Including the account in the device name disambiguates
-    users with multiple DHL accounts and matches mainstream HA style for
-    cloud-account integrations.
+    The account is left out of the name: every Home Assistant user can read
+    it in friendly names and entity ids, not just admins.
     """
     user_id: str = user_info.get("userId", "")
-    email: str = user_info.get("email", "")
-    device_name = f"DHL ({email})" if email else "DHL"
     return DeviceInfo(
         identifiers={(DOMAIN, user_id)},
-        name=device_name,
+        name="DHL account",
         manufacturer="DHL",
         entry_type=DeviceEntryType.SERVICE,
         configuration_url="https://my.dhlecommerce.nl",

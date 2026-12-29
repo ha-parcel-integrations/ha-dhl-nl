@@ -91,7 +91,7 @@ in `async_added_to_hass` — don't drop that or they go stale. Keep the thin
   unit-of-measurement translated — no `_attr_icon`, no
   `_attr_native_unit_of_measurement`.
 - `_attr_attribution = "Data provided by DHL"` per entity. **Device name**
-  `"DHL (<email>)"`; sensors auto-prefix it.
+  `"DHL account"`, never the email; sensors auto-prefix it.
 - **Per-parcel sensors are removed by the summary sensor**
   (`DhlIncomingParcelsSensor`) via `entity_registry.async_remove` when a barcode
   drops out. The old self-remove raced with listener cleanup and left ghosts —
