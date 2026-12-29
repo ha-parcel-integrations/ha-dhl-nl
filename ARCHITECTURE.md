@@ -1,6 +1,6 @@
 # Architecture
 
-How `ha-dhl-nl` is built and why it is built that way. `CLAUDE.md` is the short
+How `ha-dhl-nl` is built and why it is built that way. `AGENTS.md` is the short
 list of things not to get wrong; this file is the structure and the reasoning
 behind it. API mechanics — endpoints, params, content types and the DHL
 status/category vocabulary — live in the private
