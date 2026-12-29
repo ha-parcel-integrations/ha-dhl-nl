@@ -157,6 +157,8 @@ _STATUS_MAP: dict[str, ParcelStatus] = {
     "PARCEL_SORTED_AT_GATEWAY": ParcelStatus.IN_TRANSIT,
     # ha-parcel-integrations/ha-dhl-nl#36
     "DEPOT_SCAN": ParcelStatus.IN_TRANSIT,
+    # ha-parcel-integrations/ha-dhl-nl#40
+    "ARRIVED_AT_DELIVERY_FACILITY": ParcelStatus.IN_TRANSIT,
     # DHL lost track of the parcel; PROBLEM is right, mapped to stop the warning.
     # ha-parcel-integrations/ha-dhl-nl#34
     "PARCEL_MISSING": ParcelStatus.PROBLEM,
